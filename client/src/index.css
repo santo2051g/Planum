@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-dark-bg: #0B0C10;
+  --color-dark-panel: #1F2833;
+  --color-nolan-gold: #C5A880;
+  --color-nolan-blue: #45A29E;
+  --color-light-gray: #C5C6C7;
+  --color-pure-black: #000000;
+  --font-cinematic: "Inter", sans-serif;
+  --font-headings: "Montserrat", sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-dark-bg);
+    color: var(--color-light-gray);
+    font-family: var(--font-cinematic);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-headings);
+    font-weight: 700;
+    color: white;
+  }
+}
+
+@layer components {
+  /* Cinematic Buttons */
+  .btn-nolan {
+    @apply px-6 py-2 border-2 border-nolan-gold text-nolan-gold font-bold uppercase tracking-widest transition-all duration-300 hover:bg-nolan-gold hover:text-pure-black active:scale-95;
+  }
+
+  .btn-nolan-filled {
+    @apply px-6 py-2 bg-nolan-gold text-pure-black font-bold uppercase tracking-widest transition-all duration-300 hover:bg-transparent hover:text-nolan-gold border-2 border-nolan-gold active:scale-95;
+  }
+
+  /* Glassmorphism Panel */
+  .nolan-panel {
+    @apply bg-dark-panel/40 backdrop-blur-md border border-white/10 rounded-none shadow-2xl;
+  }
+
+  /* Input Styles */
+  .nolan-input {
+    @apply bg-transparent border-b-2 border-white/20 py-2 text-white focus:outline-none focus:border-nolan-gold transition-all duration-300 w-full;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0B0C10;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #1F2833;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #C5A880;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-cinematic {
+  animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Productivity Gradients */
+.grad-academic {
+  background: linear-gradient(135deg, #1F2833 0%, #0B0C10 100%);
+}
+
+.grad-competitive {
+  background: linear-gradient(135deg, #0B0C10 0%, #1F2833 100%);
+}
